@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unreal2unity"
+version = "0.4.0"
+description = "Convert old Unreal Engine maps (.unr/.t3d) into Unity-ready assets"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Scott Langford" }]
+keywords = ["unreal", "unity", "map", "converter", "t3d", "gamedev", "level"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = []  # stdlib only
+
+[project.scripts]
+unreal2unity = "unreal2unity.cli:main"
+
+[project.gui-scripts]
+unreal2unity-gui = "unreal2unity.gui:main"
+
+[project.urls]
+Homepage = "https://github.com/dreadscott87/map-convertor"
+
+[tool.setuptools]
+packages = ["unreal2unity"]

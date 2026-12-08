@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Converter output
+/out/
+*.unitypackage
+*.obj
+!tests/**/*.obj
+
+# Sample maps are copyrighted — never commit them (see samples/README.md)
+samples/*.t3d
+samples/*.unr
+samples/*.ut2
+
+# OS
+.DS_Store
+
+# Bundled asset libraries for the .dmg — built locally, never committed
+unreal2unity/textures/
+unreal2unity/sounds/
+unreal2unity/scripts/
+
+# PyInstaller
+*.spec.bak
+
