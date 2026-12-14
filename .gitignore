@@ -31,3 +31,6 @@ unreal2unity/scripts/
 # PyInstaller
 *.spec.bak
 
+
+.venv-win/
+/Unreal2Unity.spec

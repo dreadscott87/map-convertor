@@ -69,8 +69,8 @@ def test_obj_applies_scale_and_origin():
               scale=(2.0, 2.0, 2.0), origin=(5.0, 0.0, 0.0))
     obj = emit.build_mesh_obj(m, convert.Space(uu_per_metre=1.0))
     zs = [float(l.split()[3]) for l in obj.splitlines() if l.startswith("v ")]
-    # Unity Z comes from Unreal X: 10*2 + 5 = 25 for the first wedge.
-    assert max(zs) == 25.0, zs
+    # Subtract the raw X pivot before scaling into Unity Z.
+    assert zs == [10.0, -10.0, -10.0], zs
 
 
 

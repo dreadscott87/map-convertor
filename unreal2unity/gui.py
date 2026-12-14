@@ -124,7 +124,7 @@ class ConverterApp:
         log_frame.rowconfigure(0, weight=1)
         log_frame.columnconfigure(0, weight=1)
         self.log = tk.Text(log_frame, height=12, wrap="word", state="disabled",
-                           font=("Menlo", 11))
+                           font="TkFixedFont")
         self.log.grid(row=0, column=0, sticky="nsew")
         bar = ttk.Scrollbar(log_frame, command=self.log.yview)
         bar.grid(row=0, column=1, sticky="ns")

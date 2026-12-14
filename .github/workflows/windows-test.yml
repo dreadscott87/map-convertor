@@ -1,0 +1,39 @@
+name: Windows test build
+on:
+  push:
+    branches: [windows-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test converter
+        run: |
+          python -m pip install pytest "pyinstaller>=6.10,<7"
+          python -m pytest -q
+      - name: Build standalone app
+        run: python -m PyInstaller --clean --noconfirm --onefile --windowed --noupx --name Unreal2Unity --paths . --add-data "unity/*.cs:unity" packaging/launcher.py
+      - name: Check the main window opens
+        run: |
+          $app = Start-Process .\dist\Unreal2Unity.exe -PassThru
+          try {
+            for ($i = 0; $i -lt 60; $i++) {
+              Start-Sleep 1
+              if ($app.HasExited) { throw "App exited during startup" }
+              if (Get-Process Unreal2Unity | Where-Object MainWindowTitle -like '*Unity Map Converter*') { return }
+            }
+            throw "Window did not open"
+          } finally {
+            if (!$app.HasExited) { taskkill /PID $app.Id /T /F }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Unreal2Unity-Windows-x64
+          path: dist/Unreal2Unity.exe
+          if-no-files-found: error

@@ -1,4 +1,4 @@
-"""Entry point for the frozen macOS app.
+"""Entry point for the frozen desktop app.
 
 PyInstaller runs its entry script as ``__main__`` with no package context, so
 pointing it straight at ``unreal2unity/gui.py`` breaks that module's relative

@@ -46,6 +46,22 @@ See [`samples/README.md`](samples/README.md) for how to export a `.t3d`.
 
 ## Install
 
+### Desktop app (Windows)
+
+Extract **Unreal2Unity-Windows.zip** into a writable folder. Install
+[Python 3.12 for Windows](https://www.python.org/downloads/windows/) with
+Tcl/Tk and the Python launcher. Double-click **Run Unreal2Unity.cmd**.
+Choose **Add map…**, select your map and press **Convert**. Choose a writable
+output directory if your game is installed under Program Files.
+
+To make a standalone app, double-click **Build Windows.cmd** on Windows.
+This downloads PyInstaller into a local virtual environment and creates
+`dist/Unreal2Unity.exe`. The executable includes the Unity scripts and runs
+without Python. Both launch options use your own game asset libraries.
+
+From a source checkout, run `python packaging/windows_zip.py` to create
+the source ZIP in `dist` on any platform.
+
 ### Desktop app (macOS)
 
 Download `Unreal2Unity-<version>.dmg`, drag the app to Applications. It is
